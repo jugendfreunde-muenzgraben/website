@@ -216,3 +216,15 @@ footer .legal { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgb
 .tile.support .ico { background: var(--brand-100); color: var(--brand-700); }
 .tile.support h3 { align-self: center; }
 p.muted { color: var(--muted); }
+
+/* donation */
+.donate { display: grid; gap: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 1.4rem; }
+@media (min-width: 700px) { .donate { grid-template-columns: 240px 1fr; align-items: center; padding: 2rem; gap: 2.5rem; } }
+.donate-qr { width: 100%; max-width: 240px; margin: 0 auto; }
+.donate-qr svg { display: block; width: 100%; height: auto; }
+.donate h3 { margin-top: 0; }
+.donate ol { padding-left: 1.2rem; margin: 0 0 1rem; } .donate li { margin: .3rem 0; }
+.donate-bank { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0 0 1rem; font-size: .95rem; }
+.donate-bank span { color: var(--muted); }
+.sel { user-select: all; }
+.donate .note { color: var(--muted); font-size: .9rem; margin: 0; }

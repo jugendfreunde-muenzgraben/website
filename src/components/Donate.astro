@@ -1,0 +1,27 @@
+---
+// One-time donation via SEPA transfer: EPC/"Zahlen mit Code" QR, generated at build time.
+// No payment provider, no fees, no runtime third party.
+import QRCode from 'qrcode';
+import site from '../data/site.json';
+const iban = site.iban.replace(/\s/g, '');
+const payload = ['BCD', '002', '1', 'SCT', site.bic, site.name, iban, '', '', '', 'Spende'].join('\n');
+const svg = await QRCode.toString(payload, { type: 'svg', errorCorrectionLevel: 'M', margin: 2, color: { dark: '#3a0a34', light: '#ffffff' } });
+---
+<div class="donate">
+  <div class="donate-qr" set:html={svg} role="img" aria-label="Zahlen-mit-Code QR für eine Spende an die Vereinigung der Jugendfreunde" />
+  <div class="donate-text">
+    <h3>Mit der Banking-App spenden</h3>
+    <ol>
+      <li>Banking-App öffnen (z. B. George, Raiffeisen, Bank Austria, N26 …)</li>
+      <li>„Zahlen mit Code“ / QR-Scan wählen und den Code scannen</li>
+      <li>Betrag eingeben und bestätigen – fertig.</li>
+    </ol>
+    <p class="donate-bank">
+      <span>Empfänger</span><strong>{site.name}</strong>
+      <span>IBAN</span><strong class="mono sel">{site.iban}</strong>
+      <span>BIC</span><strong class="mono">{site.bic}</strong>
+      <span>Verwendung</span><strong>Spende</strong>
+    </p>
+    <p class="note">Jeder Euro kommt direkt der Kinder- und Jugendarbeit in Münzgraben zugute. Herzlichen Dank!</p>
+  </div>
+</div>

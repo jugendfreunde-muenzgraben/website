@@ -4,7 +4,7 @@ import site from '../data/site.json';
 interface Props { title?: string; description?: string; }
 const { title, description = 'Vereinigung der Jugendfreunde – seit 1961 Unterstützung der Kinder- und Jugendarbeit in der Pfarre Graz-Münzgraben.' } = Astro.props;
 const path = Astro.url.pathname.replace(/^\/v2/, '').replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
-const nav = [['/aktuelles', 'Aktuelles'], ['/verein', 'Verein'], ['/downloads', 'Downloads'], ['/links', 'Links'], ['/kontakt', 'Kontakt']];
+const nav = [['/aktuelles', 'Aktuelles'], ['/verein', 'Verein'], ['/downloads', 'Downloads'], ['/links', 'Links'], ['/spenden', 'Spenden'], ['/kontakt', 'Kontakt']];
 const active = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <!doctype html>
@@ -48,7 +48,7 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
         </div>
         <div>
           <strong>Verein</strong>
-          <ul><li><a href="/verein/taetigkeit">Was wir tun</a></li><li><a href="/verein/vorstand">Vorstand</a></li><li><a href="/verein/mitgliedschaft">Mitglied werden</a></li></ul>
+          <ul><li><a href="/verein/taetigkeit">Was wir tun</a></li><li><a href="/verein/vorstand">Vorstand</a></li><li><a href="/verein/mitgliedschaft">Mitglied werden</a></li><li><a href="/spenden">Spenden</a></li></ul>
         </div>
         <div>
           <strong>Kontakt</strong>

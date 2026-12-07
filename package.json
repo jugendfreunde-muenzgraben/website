@@ -2,7 +2,9 @@
   "name": "jugendfreunde-website",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.23" },
+  "engines": {
+    "node": ">=22.23"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,5 +12,8 @@
   },
   "dependencies": {
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
   }
 }

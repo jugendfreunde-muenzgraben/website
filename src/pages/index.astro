@@ -58,7 +58,7 @@ const fmtTermin = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('d
 
   <section class="block tint">
     <div class="wrap">
-      <div class="section-head"><h2>Aktuelle Unterstützungen</h2></div>
+      <div class="section-head"><h2>Aktuelle Unterstützungen</h2><a href="/spenden">Spenden →</a></div>
       <p class="section-lede">Dafür setzen wir Ihre Mitgliedsbeiträge und die Erlöse unserer Veranstaltungen ein:</p>
       <div class="tiles four">
         {home.unterstuetzungen.map((u) => (
@@ -103,7 +103,7 @@ const fmtTermin = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('d
           <div class="price">10 € <small>/ Jahr</small></div>
           <div class="btns" style="margin-top:1rem">
             <a class="btn" href="/images/unterlagen/vereinsfalter.pdf">Beitrittserklärung (PDF)</a>
-            <a class="btn ghost" href={`mailto:${site.email}`}>Fragen? Schreiben Sie uns</a>
+            <a class="btn ghost" href="/spenden">Einmalig spenden</a>
           </div>
         </div>
       </div>
