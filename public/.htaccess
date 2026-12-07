@@ -1,0 +1,4 @@
+# Only relevant on Apache (old EDIS host / v2 test): serve as UTF-8.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .xml .js .svg
+DirectoryIndex index.html
