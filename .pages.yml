@@ -38,7 +38,7 @@ content:
       sort: [year, title]
       default: { sort: year, order: desc }
     fields:
-      - { name: title, label: Titel, type: string, required: true, description: "z. B. Kathreintanz 2026" }
+      - { name: title, label: Titel, type: string, required: true, description: "z. B. Herbstflohmarkt 2027" }
       - name: category
         label: Kategorie
         type: select
@@ -80,3 +80,35 @@ content:
       - { name: iban, label: IBAN, type: string }
       - { name: bic, label: BIC, type: string }
       - { name: fee, label: Mitgliedsbeitrag, type: string }
+
+  - name: startseite
+    label: Startseite (Termine & Unterstützungen)
+    icon: Home01
+    type: file
+    path: src/data/home.json
+    operations: { create: false, delete: false }
+    fields:
+      - name: termine
+        label: Nächste Termine
+        description: "Vergangene Termine verschwinden automatisch von der Startseite."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Veranstaltung, type: string, required: true }
+          - { name: date, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: text, label: Kurzbeschreibung, type: text }
+          - name: icon
+            label: Symbol
+            type: select
+            options: { values: [toy, tree, calendar, heart, users, dance] }
+      - name: unterstuetzungen
+        label: Aktuelle Unterstützungen
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string, required: true }
+          - { name: text, label: Kurzbeschreibung, type: text }
+          - name: icon
+            label: Symbol
+            type: select
+            options: { values: [heart, wreath, tent, sofa, bus, users, tree, toy] }

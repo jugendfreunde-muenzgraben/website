@@ -19,9 +19,7 @@ Der Verein bezweckt die Schaffung der notwendigen geistigen und materiellen Vora
 
 Wir bieten allen Mitgliedern eine aktive Mitarbeit und viel Freude durch die Arbeit mit Kindern und Jugendlichen der Pfarre Graz-Münzgraben. Mitglieder und Interessenten können sich im Rahmen der regelmäßig stattfindenden Sitzungen mit dem Vorstand treffen und aktiv die Vereinsarbeit mitgestalten.
 
-**Spielzeugflohmarkt** – Beim alljährlichen Spielzeugflohmarkt (Kinder- und Jugendflohmarkt) wird Kindern und Jugendlichen eine Plattform zum Verkauf nicht mehr benötigter Spielsachen geboten. Verkaufen darf nur die jüngere Generation – zum Kaufen sind alle eingeladen.
-
-**Kathreintanz** – Im Jahr 2011 wurde eine alte Vereinstradition wieder auferweckt: der Kathreintanz (früher Kathreinkränzchen). Alt und Jung verbringen gemeinsam einen gemütlichen Abend und tanzen bis in die frühen Morgenstunden. Besuchen auch Sie diese Veranstaltung und erleben Sie einen gemütlichen (Tanz-)Abend.
+**Flohmarkt im Frühjahr und im Herbst** – Zweimal im Jahr bieten wir beim Kinder- und Jugendflohmarkt (Spielzeugflohmarkt) Kindern und Jugendlichen eine Plattform zum Verkauf nicht mehr benötigter Spielsachen. Verkaufen darf nur die jüngere Generation – zum Kaufen sind alle eingeladen.
 
 **Gorettifest** – Das Hüttenfest auf der Gorettihütte war jahrzehntelang der Höhepunkt des Vereinsjahres. Alt und Jung traf sich auf der Gorettihütte und genoss die Natur und das Ambiente. Seit 2013 steht uns die Gorettihütte leider nicht mehr zur Verfügung – das Fest lebt aber als Gorettifest weiter.
 

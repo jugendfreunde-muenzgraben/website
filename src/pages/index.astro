@@ -5,11 +5,11 @@ import { getNews, fmtDate, getDownloads } from '../lib/util';
 import site from '../data/site.json';
 const news = (await getNews()).slice(0, 2);
 const latestBlatt = (await getDownloads('Vereinsnachrichtenblätter'))[0];
-const events = [
-  { icon: 'toy', when: 'November', title: 'Spielzeugflohmarkt', text: 'Kinder und Jugendliche verkaufen, was sie nicht mehr brauchen – kaufen dürfen alle.' },
-  { icon: 'dance', when: 'November', title: 'Kathreintanz', text: 'Alt und Jung bei Live-Musik – ein gemütlicher Tanzabend im Pfarrsaal.' },
-  { icon: 'tree', when: 'Sommer', title: 'Gorettifest', text: 'Das frühere Hüttenfest: Messe, gutes Essen und Gemeinschaft in der Natur.' },
-] as const;
+import home from '../data/home.json';
+// Upcoming dates only (past ones drop out automatically on the next build)
+const today = new Date().toISOString().slice(0, 10);
+const termine = home.termine.filter((t) => String(t.date) >= today).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+const fmtTermin = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base>
   <section class="hero">
@@ -17,7 +17,7 @@ const events = [
       <div>
         <div class="eyebrow light">Seit 1961 · Pfarre Graz-Münzgraben</div>
         <h1>Wir sind da, wenn die <em>Jugend</em> uns braucht.</h1>
-        <p class="lead">Als Verein schaffen wir Rahmenbedingungen für Jungschar und Jugend in Münzgraben – mit Festen, Flohmarkt, Kathreintanz und vielen helfenden Händen.</p>
+        <p class="lead">Als Verein schaffen wir Rahmenbedingungen für Jungschar und Jugend in Münzgraben – mit Flohmärkten, dem Gorettifest und vielen helfenden Händen.</p>
         <div class="btns">
           <a class="btn" href="/verein/mitgliedschaft">Mitglied werden</a>
           <a class="btn ghost" href="/verein">Über den Verein</a>
@@ -40,21 +40,39 @@ const events = [
 
   <section class="block">
     <div class="wrap">
-      <div class="section-head"><h2>Unsere Veranstaltungen</h2><a href="/verein/taetigkeit">Mehr →</a></div>
-      <div class="tiles">
-        {events.map((e) => (
-          <a class="tile" href="/verein/taetigkeit">
-            <span class="ico"><Icon name={e.icon} /></span>
-            <span class="when">{e.when}</span>
-            <h3>{e.title}</h3>
-            <p>{e.text}</p>
-          </a>
+      <div class="section-head"><h2>Nächste Termine</h2><a href="/verein/taetigkeit">Mehr →</a></div>
+      {termine.length ? (
+        <div class="tiles">
+          {termine.map((e) => (
+            <a class="tile" href="/verein/taetigkeit">
+              <span class="ico"><Icon name={(e.icon || 'calendar') as any} /></span>
+              <span class="when">{fmtTermin(String(e.date))}</span>
+              <h3>{e.title}</h3>
+              {e.text && <p>{e.text}</p>}
+            </a>
+          ))}
+        </div>
+      ) : <p class="muted">Die nächsten Termine werden in Kürze bekanntgegeben.</p>}
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <div class="section-head"><h2>Aktuelle Unterstützungen</h2></div>
+      <p class="section-lede">Dafür setzen wir Ihre Mitgliedsbeiträge und die Erlöse unserer Veranstaltungen ein:</p>
+      <div class="tiles four">
+        {home.unterstuetzungen.map((u) => (
+          <div class="tile support">
+            <span class="ico"><Icon name={(u.icon || 'heart') as any} /></span>
+            <h3>{u.title}</h3>
+            {u.text && <p>{u.text}</p>}
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="block tint">
+  <section class="block">
     <div class="wrap">
       <div class="section-head"><h2>Aktuelles</h2><a href="/aktuelles">Alle Beiträge →</a></div>
       <div class="cards">

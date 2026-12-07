@@ -1,0 +1,44 @@
+{
+  "termine": [
+    {
+      "title": "Frühjahrsflohmarkt",
+      "date": "2027-05-01",
+      "icon": "toy",
+      "text": "Kinder und Jugendliche verkaufen, was sie nicht mehr brauchen – kaufen dürfen alle."
+    },
+    {
+      "title": "Gorettifest",
+      "date": "2027-06-27",
+      "icon": "tree",
+      "text": "Das frühere Hüttenfest: Messe, gutes Essen und Gemeinschaft."
+    },
+    {
+      "title": "Herbstflohmarkt",
+      "date": "2027-11-20",
+      "icon": "toy",
+      "text": "Unser traditioneller Kinder- und Jugendflohmarkt im Albertussaal."
+    }
+  ],
+  "unterstuetzungen": [
+    {
+      "title": "Adventkranzverkauf der Jugend",
+      "icon": "wreath",
+      "text": "Wir unterstützen die Jugend bei ihrem Adventkranzverkauf."
+    },
+    {
+      "title": "Lagerbeitrag für Kinder",
+      "icon": "tent",
+      "text": "Wir übernehmen den Lagerbeitrag für Kinder – damit alle mitfahren können."
+    },
+    {
+      "title": "Neue Sofas für das Jungscharheim",
+      "icon": "sofa",
+      "text": "Gemütliche neue Sitzgelegenheiten für die Gruppenstunden."
+    },
+    {
+      "title": "Ausflug zur Zotter Schokoladenfabrik",
+      "icon": "bus",
+      "text": "Ein Ausflug für die Jugend in die Schokoladenmanufaktur."
+    }
+  ]
+}

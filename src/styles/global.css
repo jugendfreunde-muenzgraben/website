@@ -208,3 +208,11 @@ footer .legal { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgb
 .testbanner a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .cta-band > * { position: relative; z-index: 1; }
+
+/* support projects */
+.section-lede { margin: -.4rem 0 1.2rem; color: var(--muted); }
+@media (min-width: 700px) { .tiles.four { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .tiles.four { grid-template-columns: repeat(4, 1fr); } }
+.tile.support .ico { background: var(--brand-100); color: var(--brand-700); }
+.tile.support h3 { align-self: center; }
+p.muted { color: var(--muted); }
