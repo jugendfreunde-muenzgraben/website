@@ -1,0 +1,242 @@
+{
+  "origin": "http://www.xn--jugendfreunde-mnzgraben-qpc.at",
+  "crawled": "2026-12-07T09:12:04.640Z",
+  "pages": [
+    {
+      "url": "/",
+      "dest": "scrape\\pages\\index.html"
+    },
+    {
+      "url": "/verein",
+      "dest": "scrape\\pages\\verein.html"
+    },
+    {
+      "url": "/kontakt",
+      "dest": "scrape\\pages\\kontakt.html"
+    },
+    {
+      "url": "/downloads",
+      "dest": "scrape\\pages\\downloads.html"
+    },
+    {
+      "url": "/links",
+      "dest": "scrape\\pages\\links.html"
+    },
+    {
+      "url": "/impressum",
+      "dest": "scrape\\pages\\impressum.html"
+    },
+    {
+      "url": "/verein/taetigkeit",
+      "dest": "scrape\\pages\\verein\\taetigkeit.html"
+    },
+    {
+      "url": "/verein/mitgliedschaft",
+      "dest": "scrape\\pages\\verein\\mitgliedschaft.html"
+    },
+    {
+      "url": "/verein/vorstand",
+      "dest": "scrape\\pages\\verein\\vorstand.html"
+    },
+    {
+      "url": "/downloads/vereinsnachrichtenblaetter",
+      "dest": "scrape\\pages\\downloads\\vereinsnachrichtenblaetter.html"
+    },
+    {
+      "url": "/downloads/vereinsunterlagen",
+      "dest": "scrape\\pages\\downloads\\vereinsunterlagen.html"
+    },
+    {
+      "url": "/downloads/einladungen",
+      "dest": "scrape\\pages\\downloads\\einladungen.html"
+    }
+  ],
+  "files": [
+    {
+      "url": "/images/logos/jugendfreunde.png",
+      "dest": "scrape\\files\\images\\logos\\jugendfreunde.png",
+      "type": "image/png",
+      "size": 33434
+    },
+    {
+      "url": "/images/seiten/postkarte.png",
+      "dest": "scrape\\files\\images\\seiten\\postkarte.png",
+      "type": "image/png",
+      "size": 301263
+    },
+    {
+      "url": "/images/unterlagen/vereinsfalter.pdf",
+      "dest": "scrape\\files\\images\\unterlagen\\vereinsfalter.pdf",
+      "type": "application/pdf",
+      "size": 172515
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2019-vereinsnachrichtenblatt-41.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2019-vereinsnachrichtenblatt-41.pdf",
+      "type": "application/pdf",
+      "size": 3557423
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2018-vereinsnachrichtenblatt-40.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2018-vereinsnachrichtenblatt-40.pdf",
+      "type": "application/pdf",
+      "size": 3185664
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2017-vereinsnachrichtenblatt-39.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2017-vereinsnachrichtenblatt-39.pdf",
+      "type": "application/pdf",
+      "size": 3040644
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2016-vereinsnachrichtenblatt-38.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2016-vereinsnachrichtenblatt-38.pdf",
+      "type": "application/pdf",
+      "size": 2224252
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2012-vereinsnachrichtenblatt-37.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2012-vereinsnachrichtenblatt-37.pdf",
+      "type": "application/pdf",
+      "size": 1725611
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2011-vereinsnachrichtenblatt-36.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2011-vereinsnachrichtenblatt-36.pdf",
+      "type": "application/pdf",
+      "size": 1715832
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2010-vereinsnachrichtenblatt-35.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2010-vereinsnachrichtenblatt-35.pdf",
+      "type": "application/pdf",
+      "size": 1851599
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2010-vereinsnachrichtenblatt-34.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2010-vereinsnachrichtenblatt-34.pdf",
+      "type": "application/pdf",
+      "size": 429767
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2004-vereinsnachrichtenblatt-33.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2004-vereinsnachrichtenblatt-33.pdf",
+      "type": "application/pdf",
+      "size": 274271
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2003-vereinsnachrichtenblatt-32.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2003-vereinsnachrichtenblatt-32.pdf",
+      "type": "application/pdf",
+      "size": 162089
+    },
+    {
+      "url": "/images/nachrichtenblaetter/2000-vereinsnachrichtenblatt-29.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\2000-vereinsnachrichtenblatt-29.pdf",
+      "type": "application/pdf",
+      "size": 57010
+    },
+    {
+      "url": "/images/nachrichtenblaetter/1996-1998-vereinsnachrichtenblaetter-21-27.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\1996-1998-vereinsnachrichtenblaetter-21-27.pdf",
+      "type": "application/pdf",
+      "size": 140379
+    },
+    {
+      "url": "/images/nachrichtenblaetter/1992-1996-vereinsnachrichtenblaetter-11-20.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\1992-1996-vereinsnachrichtenblaetter-11-20.pdf",
+      "type": "application/pdf",
+      "size": 151902
+    },
+    {
+      "url": "/images/nachrichtenblaetter/1989-1991-vereinsnachrichtenblaetter-1-10.pdf",
+      "dest": "scrape\\files\\images\\nachrichtenblaetter\\1989-1991-vereinsnachrichtenblaetter-1-10.pdf",
+      "type": "application/pdf",
+      "size": 153202
+    },
+    {
+      "url": "/images/unterlagen/statuten.pdf",
+      "dest": "scrape\\files\\images\\unterlagen\\statuten.pdf",
+      "type": "application/pdf",
+      "size": 117607
+    },
+    {
+      "url": "/images/einladungen/2015/2015-mitgliederversammlung.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2015\\2015-mitgliederversammlung.pdf",
+      "type": "application/pdf",
+      "size": 334744
+    },
+    {
+      "url": "/images/einladungen/2014/2014-kathreintanz.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2014\\2014-kathreintanz.pdf",
+      "type": "application/pdf",
+      "size": 822225
+    },
+    {
+      "url": "/images/einladungen/2014/2014-spielzeugflohmarkt.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2014\\2014-spielzeugflohmarkt.pdf",
+      "type": "application/pdf",
+      "size": 2416568
+    },
+    {
+      "url": "/images/einladungen/2014/2014-gorettifest.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2014\\2014-gorettifest.pdf",
+      "type": "application/pdf",
+      "size": 807958
+    },
+    {
+      "url": "/images/einladungen/2014/2014-mitgliederversammlung.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2014\\2014-mitgliederversammlung.pdf",
+      "type": "application/pdf",
+      "size": 334403
+    },
+    {
+      "url": "/images/einladungen/2013/2013-kathreintanz.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2013\\2013-kathreintanz.pdf",
+      "type": "application/pdf",
+      "size": 822406
+    },
+    {
+      "url": "/images/einladungen/2013/2013-spielzeugflohmarkt.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2013\\2013-spielzeugflohmarkt.pdf",
+      "type": "application/pdf",
+      "size": 825558
+    },
+    {
+      "url": "/images/einladungen/2013/2013-huettenfest.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2013\\2013-huettenfest.pdf",
+      "type": "application/pdf",
+      "size": 603996
+    },
+    {
+      "url": "/images/einladungen/2013/2013-mitgliederversammlung.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2013\\2013-mitgliederversammlung.pdf",
+      "type": "application/pdf",
+      "size": 334308
+    },
+    {
+      "url": "/images/einladungen/2012/2012-kathreintanz.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2012\\2012-kathreintanz.pdf",
+      "type": "application/pdf",
+      "size": 702682
+    },
+    {
+      "url": "/images/einladungen/2012/2012-spielzeugflohmarkt.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2012\\2012-spielzeugflohmarkt.pdf",
+      "type": "application/pdf",
+      "size": 601018
+    },
+    {
+      "url": "/images/einladungen/2012/2012-huettenfest.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2012\\2012-huettenfest.pdf",
+      "type": "application/pdf",
+      "size": 608850
+    },
+    {
+      "url": "/images/einladungen/2012/2012-mitgliederversammlung.pdf",
+      "dest": "scrape\\files\\images\\einladungen\\2012\\2012-mitgliederversammlung.pdf",
+      "type": "application/pdf",
+      "size": 317450
+    }
+  ]
+}
