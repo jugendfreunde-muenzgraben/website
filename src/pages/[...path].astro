@@ -1,6 +1,7 @@
 ---
 // Renders the editable pages in src/content/seiten (Verein, Links, Impressum, ...)
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const pages = await getCollection('seiten');
@@ -8,18 +9,16 @@ export async function getStaticPaths() {
 }
 const { entry, pages } = Astro.props;
 const { Content } = await render(entry);
-const vereinNav = pages.filter((p) => p.data.path.startsWith('verein')).sort((a, b) => a.data.order - b.data.order);
 const inVerein = entry.data.path.startsWith('verein');
+const vereinNav = pages.filter((p) => p.data.path.startsWith('verein')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
-  {inVerein ? (
-    <div class="layout">
-      <ul class="subnav">
-        {vereinNav.map((p) => <li><a href={`/${p.data.path}`} aria-current={p.id === entry.id ? 'page' : undefined}>{p.data.title}</a></li>)}
-      </ul>
-      <article class="prose"><h1>{entry.data.title}</h1><Content /></article>
-    </div>
-  ) : (
-    <article class="prose"><h1>{entry.data.title}</h1><Content /></article>
-  )}
+  <PageHead eyebrow={inVerein ? 'Verein' : undefined} title={entry.data.title} lede={entry.data.description}>
+    {inVerein && (
+      <nav class="chips" aria-label="Verein">
+        {vereinNav.map((p) => <a href={`/${p.data.path}`} aria-current={p.id === entry.id ? 'page' : undefined}>{p.data.title}</a>)}
+      </nav>
+    )}
+  </PageHead>
+  <div class="wrap page-body"><article class="prose"><Content /></article></div>
 </Base>

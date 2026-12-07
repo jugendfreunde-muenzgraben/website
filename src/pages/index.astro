@@ -1,33 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { getNews, fmtDate, getDownloads } from '../lib/util';
-const news = (await getNews()).slice(0, 3);
+import site from '../data/site.json';
+const news = (await getNews()).slice(0, 2);
 const latestBlatt = (await getDownloads('Vereinsnachrichtenblätter'))[0];
+const events = [
+  { icon: 'toy', when: 'November', title: 'Spielzeugflohmarkt', text: 'Kinder und Jugendliche verkaufen, was sie nicht mehr brauchen – kaufen dürfen alle.' },
+  { icon: 'dance', when: 'November', title: 'Kathreintanz', text: 'Alt und Jung bei Live-Musik – ein gemütlicher Tanzabend im Pfarrsaal.' },
+  { icon: 'tree', when: 'Sommer', title: 'Gorettifest', text: 'Das frühere Hüttenfest: Messe, gutes Essen und Gemeinschaft in der Natur.' },
+] as const;
 ---
 <Base>
-  <section class="hero" slot="hero">
+  <section class="hero">
     <div class="wrap">
-      <h1>Für die Kinder und Jugend in Münzgraben.</h1>
-      <p>Seit 1961 schaffen wir als Verein Rahmenbedingungen für Jungschar und Jugend der Pfarre Graz-Münzgraben – mit Festen, Flohmarkt, Kathreintanz und vielen helfenden Händen.</p>
-      <a class="btn" href="/verein/mitgliedschaft">Mitglied werden</a>
-      <a class="btn ghost" href="/verein">Über den Verein</a>
+      <div>
+        <div class="eyebrow light">Seit 1961 · Pfarre Graz-Münzgraben</div>
+        <h1>Wir sind da, wenn die <em>Jugend</em> uns braucht.</h1>
+        <p class="lead">Als Verein schaffen wir Rahmenbedingungen für Jungschar und Jugend in Münzgraben – mit Festen, Flohmarkt, Kathreintanz und vielen helfenden Händen.</p>
+        <div class="btns">
+          <a class="btn" href="/verein/mitgliedschaft">Mitglied werden</a>
+          <a class="btn ghost" href="/verein">Über den Verein</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="/images/seiten/postkarte.png" alt="Die Gorettihütte im Kleintal" width="425" height="303" />
+        <div class="hero-badge"><strong>65 Jahre</strong>ehrenamtlich für<br />Kinder &amp; Jugend</div>
+      </div>
     </div>
   </section>
 
-  <div class="grid" style="margin-top:.5rem">
-    <a class="card" href="/verein/taetigkeit"><h3>Was wir tun</h3><p>Spielzeugflohmarkt, Kathreintanz, Gorettifest und Unterstützung für Lager und Gruppenleiter-Ausbildung.</p></a>
-    <a class="card" href="/verein/mitgliedschaft"><h3>Mitglied werden</h3><p>Nur 10 € im Jahr – ein kleiner Beitrag mit großer Wirkung für Kinder und Jugendliche.</p></a>
-    {latestBlatt && <a class="card" href={latestBlatt.data.file}><h3>Vereinsnachrichtenblatt</h3><p>{latestBlatt.data.title} als PDF lesen.</p></a>}
+  <div class="wrap">
+    <div class="stats">
+      <div><strong>1961</strong><span>gegründet</span></div>
+      <div><strong>~100</strong><span>Mitglieder</span></div>
+      <div><strong>10 €</strong><span>pro Jahr</span></div>
+    </div>
   </div>
 
-  <div class="section-head"><h2>Aktuelles</h2><a href="/aktuelles">Alle Beiträge →</a></div>
-  <div class="grid">
-    {news.map((n) => (
-      <a class="card" href={`/aktuelles/${n.id}`}>
-        {n.data.image && <img src={n.data.image} alt="" loading="lazy" />}
-        <span class="meta">{fmtDate(n.data.date)}</span>
-        <h3>{n.data.title}</h3>
-      </a>
-    ))}
-  </div>
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>Unsere Veranstaltungen</h2><a href="/verein/taetigkeit">Mehr →</a></div>
+      <div class="tiles">
+        {events.map((e) => (
+          <a class="tile" href="/verein/taetigkeit">
+            <span class="ico"><Icon name={e.icon} /></span>
+            <span class="when">{e.when}</span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <div class="section-head"><h2>Aktuelles</h2><a href="/aktuelles">Alle Beiträge →</a></div>
+      <div class="cards">
+        {news.map((n) => (
+          <a class="card" href={`/aktuelles/${n.id}`}>
+            <div class={n.data.image ? 'img' : 'img empty'}><img src={n.data.image ?? '/images/logos/jugendfreunde.png'} alt="" loading="lazy" /></div>
+            <div class="body"><span class="date">{fmtDate(n.data.date)}</span><h3>{n.data.title}</h3></div>
+          </a>
+        ))}
+        {latestBlatt && (
+          <a class="card" href={latestBlatt.data.file}>
+            <div class="img empty"><img src="/images/logos/jugendfreunde.png" alt="" loading="lazy" /></div>
+            <div class="body"><span class="date">Vereinsnachrichtenblatt</span><h3>{latestBlatt.data.title}</h3></div>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Werden Sie Teil davon.</h2>
+          <p>Ihr Mitgliedsbeitrag kommt direkt Kindern und Jugendlichen in Münzgraben zugute.</p>
+        </div>
+        <div>
+          <div class="price">10 € <small>/ Jahr</small></div>
+          <div class="btns" style="margin-top:1rem">
+            <a class="btn" href="/images/unterlagen/vereinsfalter.pdf">Beitrittserklärung (PDF)</a>
+            <a class="btn ghost" href={`mailto:${site.email}`}>Fragen? Schreiben Sie uns</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

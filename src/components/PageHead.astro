@@ -1,0 +1,13 @@
+---
+interface Props { title: string; eyebrow?: string; lede?: string; back?: { href: string; label: string } }
+const { title, eyebrow, lede, back } = Astro.props;
+---
+<header class="page-head">
+  <div class="wrap">
+    {back && <a class="crumb" href={back.href}>← {back.label}</a>}
+    {eyebrow && !back && <div class="eyebrow">{eyebrow}</div>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>

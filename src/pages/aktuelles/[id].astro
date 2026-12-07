@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { render } from 'astro:content';
 import { getNews, fmtDate } from '../../lib/util';
 export async function getStaticPaths() {
@@ -9,9 +10,8 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title}>
-  <article class="prose">
-    <p class="meta"><a href="/aktuelles">← Aktuelles</a> · {fmtDate(entry.data.date)}{entry.data.author && ` · ${entry.data.author}`}</p>
-    <h1>{entry.data.title}</h1>
-    <Content />
-  </article>
+  <PageHead title={entry.data.title} back={{ href: '/aktuelles', label: 'Aktuelles' }}>
+    <p class="date" style="margin-top:.8rem">{fmtDate(entry.data.date)}{entry.data.author && ` · ${entry.data.author}`}</p>
+  </PageHead>
+  <div class="wrap page-body"><article class="prose"><Content /></article></div>
 </Base>

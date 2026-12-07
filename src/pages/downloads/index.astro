@@ -1,14 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
 import { downloadCategories } from '../../content.config';
 import { getDownloads, categorySlugs } from '../../lib/util';
 const cats = (await Promise.all(downloadCategories.map(async (c) => ({ c, items: await getDownloads(c) })))).filter((x) => x.items.length);
+const icon = (c: string) => (c === 'Einladungen' ? 'mail' : c === 'Vereinsnachrichtenblätter' ? 'news' : 'doc') as 'mail' | 'news' | 'doc';
 ---
 <Base title="Downloads">
-  <h1>Downloads</h1>
-  <div class="grid">
-    {cats.map(({ c, items }) => (
-      <a class="card" href={`/downloads/${categorySlugs[c]}`}><h3>{c}</h3><span class="meta">{items.length} Dokument{items.length === 1 ? '' : 'e'} · zuletzt {items[0].data.year}</span></a>
-    ))}
+  <PageHead eyebrow="Archiv" title="Downloads" lede="Einladungen, Vereinsnachrichtenblätter seit 1989 und Vereinsunterlagen zum Herunterladen." />
+  <div class="wrap page-body">
+    <div class="cat-grid">
+      {cats.map(({ c, items }) => (
+        <a class="tile" href={`/downloads/${categorySlugs[c]}`}>
+          <span class="ico"><Icon name={icon(c)} /></span>
+          <span class="when">{items.length} Dokument{items.length === 1 ? '' : 'e'}</span>
+          <h3>{c}</h3>
+          <p>zuletzt {items[0].data.year}</p>
+        </a>
+      ))}
+    </div>
   </div>
 </Base>

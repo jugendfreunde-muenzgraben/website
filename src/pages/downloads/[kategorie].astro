@@ -1,26 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { downloadCategories } from '../../content.config';
 import { getDownloads, categorySlugs, groupByYear, fileType } from '../../lib/util';
 export async function getStaticPaths() {
-  const out = [];
-  for (const c of downloadCategories) {
-    const items = await getDownloads(c);
-    if (items.length) out.push({ params: { kategorie: categorySlugs[c] }, props: { c, items } });
-  }
-  return out;
+  const all = [];
+  for (const c of downloadCategories) { const items = await getDownloads(c); if (items.length) all.push({ c, items }); }
+  return all.map(({ c, items }) => ({ params: { kategorie: categorySlugs[c] }, props: { c, items, cats: all.map((x) => x.c) } }));
 }
-const { c, items } = Astro.props;
+const { c, items, cats } = Astro.props;
 ---
 <Base title={c}>
-  <p class="meta"><a href="/downloads">← Downloads</a></p>
-  <h1>{c}</h1>
-  {groupByYear(items).map(([year, list]) => (
-    <>
-      <h2 class="year">{year}</h2>
-      <ul class="dl-list">
-        {list.map((d) => <li><a href={d.data.file} target="_blank" rel="noopener"><span>{d.data.title}</span><span class="tag">{fileType(d.data.file)} ↓</span></a></li>)}
-      </ul>
-    </>
-  ))}
+  <PageHead title={c} back={{ href: '/downloads', label: 'Downloads' }}>
+    <nav class="chips" aria-label="Kategorien">
+      {cats.map((x) => <a href={`/downloads/${categorySlugs[x]}`} aria-current={x === c ? 'page' : undefined}>{x}</a>)}
+    </nav>
+  </PageHead>
+  <div class="wrap page-body" style="max-width:52rem">
+    {groupByYear(items).map(([year, list]) => (
+      <>
+        <h2 class="dl-year">{year}</h2>
+        <ul class="dl-list">
+          {list.map((d) => <li><a href={d.data.file} target="_blank" rel="noopener"><span class="ft">{fileType(d.data.file)}</span><span class="t">{d.data.title}</span><span class="arrow">↓</span></a></li>)}
+        </ul>
+      </>
+    ))}
+  </div>
 </Base>
