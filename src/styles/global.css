@@ -269,3 +269,8 @@ p.muted { color: var(--muted); }
 .fm-facts { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .fm-facts li { background: var(--accent-100); color: var(--brand-900); font-weight: 800; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
 .fm-facts li::before { content: "✓ "; color: var(--accent-600); }
+.fm-weather { margin: .2rem 0 0; color: var(--muted); font-weight: 700; }
+.fm-photos { padding-bottom: 3rem; }
+.fm-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+@media (min-width: 760px) { .fm-photo-grid { gap: 1rem; max-width: 52rem; } }
+.fm-photo-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--r-sm); }

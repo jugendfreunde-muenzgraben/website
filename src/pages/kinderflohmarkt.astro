@@ -45,17 +45,17 @@ const events = markets.map((t) => ({
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   isAccessibleForFree: true,
-  location: { '@type': 'Place', name: 'Albertussaal, Pfarre Graz-Münzgraben', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressRegion: 'Steiermark', addressCountry: 'AT' } },
+  location: { '@type': 'Place', name: /kirchenvorplatz/i.test(t.place || '') ? 'Kirchenvorplatz der Pfarre Graz-Münzgraben' : 'Albertussaal, Pfarre Graz-Münzgraben', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressRegion: 'Steiermark', addressCountry: 'AT' } },
   organizer: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
   image: [new URL('/images/og/og-flohmarkt.png', Astro.site).href],
 }));
 
 const description = next
-  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen, alle dürfen kaufen. Tisch gratis, keine Anmeldung.`
-  : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
+  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung in der Pfarre Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen, alle dürfen kaufen. Tisch gratis, keine Anmeldung.`
+  : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung in der Pfarre Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
 ---
 <Base fullTitle="Kinderflohmarkt Graz – Spielzeug- & Kinderkleidungsflohmarkt Münzgraben" description={description} image="/images/og/og-flohmarkt.png" jsonld={events}>
-  <PageHead eyebrow="Spielzeugflohmarkt" title="Kinderflohmarkt in Graz" lede="Spielzeug & Kinderkleidung – zweimal im Jahr im Albertussaal der Pfarre Münzgraben. Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen." />
+  <PageHead eyebrow="Spielzeugflohmarkt" title="Kinderflohmarkt in Graz" lede="Spielzeug & Kinderkleidung – zweimal im Jahr in der Pfarre Münzgraben: im Frühjahr am Kirchenvorplatz, im Herbst im Albertussaal. Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen." />
 
   <div class="fm-toys" aria-label="Spielzeug &amp; Kinderkleidung">
     <div class="fm-toy-grid">
@@ -70,11 +70,12 @@ const description = next
         <p class="fm-kicker">Nächster Kinderflohmarkt</p>
         <p class="fm-date">{bigDate(next.date)}</p>
         {next.time ? <p class="fm-time">{next.time} Uhr</p> : <p class="fm-time">Uhrzeit folgt <small>(zuletzt 09:00 – 13:00 Uhr)</small></p>}
-        <p class="fm-place">Pfarre Münzgraben <span>|</span> Albertussaal</p>
+        <p class="fm-place">Pfarre Münzgraben <span>|</span> {/kirchenvorplatz/i.test(next.place || '') ? 'Kirchenvorplatz' : 'Albertussaal'}</p>
+        {/schlechtwetter/i.test(next.place || '') && <p class="fm-weather">Bei Schlechtwetter im Albertussaal</p>}
         <p class="fm-addr">Münzgrabenstraße 61, 8010 Graz</p>
         <p class="fm-only">Nur für Kinder und Jugendliche!!</p>
         <ul class="fm-facts"><li>Kostenlos</li><li>Ohne Anmeldung</li><li>Tisch wird gestellt</li></ul>
-        {later.length > 0 && <p class="fm-later">Danach: {later.map((t) => `${t.title} am ${longDate(t.date)}`).join(' · ')}</p>}
+        {later.length > 0 && <p class="fm-later">Danach: {later.map((t) => `${t.title} am ${longDate(t.date)}${t.place ? ` (${t.place.split(' – ')[0]})` : ''}`).join(' · ')}</p>}
       </>
     ) : (
       <>
@@ -102,6 +103,14 @@ const description = next
     <p class="fm-rule"><strong>Da es sich um einen Kinder- und Jugendflohmarkt handelt, dürfen nur Kinder und Jugendliche ihre Artikel zum Verkauf anbieten.</strong> Erwachsene sind herzlich eingeladen, vorbeizukommen und zu kaufen, jedoch ist es ihnen nicht gestattet, selbst etwas zu verkaufen.</p>
   </section>
 
+  <section class="wrap fm-photos">
+    <h2>So war's im November 2026</h2>
+    <div class="fm-photo-grid">
+      <img src="/images/beitragsbilder/2026/2026-flohmarkt-01.jpg" alt="Kinderflohmarkt im Albertussaal der Pfarre Münzgraben – Blick über die Verkaufstische" width="1400" height="1867" loading="lazy" />
+      <img src="/images/beitragsbilder/2026/2026-flohmarkt-02.jpg" alt="Kinder verkaufen Spielzeug und Kinderkleidung beim Flohmarkt im Albertussaal" width="1400" height="1867" loading="lazy" />
+    </div>
+  </section>
+
   <section class="block tint">
     <div class="wrap fm-faq">
       <h2>Häufige Fragen zum Kinderflohmarkt</h2>
@@ -115,7 +124,7 @@ const description = next
       </details>
       <details>
         <summary>Wo findet der Flohmarkt statt?</summary>
-        <p>Im Albertussaal der Pfarre Münzgraben, Münzgrabenstraße 61, 8010 Graz.</p>
+        <p>Bei der Pfarre Münzgraben, Münzgrabenstraße 61, 8010 Graz: Im <strong>Frühjahr</strong> im Freien am <strong>Kirchenvorplatz</strong> (bei Schlechtwetter im Albertussaal), im <strong>Herbst</strong> immer im <strong>Albertussaal</strong>.</p>
       </details>
       <details>
         <summary>Wer darf verkaufen, wer darf kaufen?</summary>
