@@ -39,7 +39,7 @@ const events = markets.map((t) => ({
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: `Kinderflohmarkt Graz-Münzgraben – ${t.title} ${t.date.slice(0, 4)}`,
-  description: 'Spielzeug- und Kinderkleidungsflohmarkt: Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen. Keine Voranmeldung erforderlich.',
+  description: 'Spielzeug- und Kinderkleidungsflohmarkt: Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen. Verkaufsstand inkl. Tisch kostenlos, keine Voranmeldung erforderlich.',
   ...times(t),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -50,7 +50,7 @@ const events = markets.map((t) => ({
 }));
 
 const description = next
-  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen – alle dürfen kaufen. Keine Anmeldung nötig.`
+  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen, alle dürfen kaufen. Tisch gratis, keine Anmeldung.`
   : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
 ---
 <Base fullTitle="Kinderflohmarkt Graz – Spielzeug- & Kinderkleidungsflohmarkt Münzgraben" description={description} image="/images/og/og-flohmarkt.png" jsonld={events}>
@@ -85,6 +85,7 @@ const description = next
         <p class="fm-place">Pfarre Münzgraben <span>|</span> Albertussaal</p>
         <p class="fm-addr">Münzgrabenstraße 61, 8010 Graz</p>
         <p class="fm-only">Nur für Kinder und Jugendliche!!</p>
+        <ul class="fm-facts"><li>Kostenlos</li><li>Ohne Anmeldung</li><li>Tisch wird gestellt</li></ul>
         {later.length > 0 && <p class="fm-later">Danach: {later.map((t) => `${t.title} am ${longDate(t.date)}`).join(' · ')}</p>}
       </>
     ) : (
@@ -108,7 +109,7 @@ const description = next
     </div>
     <div>
       <h2>Ablauf | Auf- und Abbau</h2>
-      <p>Deinen Verkaufsstand kannst du vor Beginn aufbauen und nach dem Ende wieder abbauen – beim letzten Flohmarkt ab <strong>08:30 Uhr</strong>, Abbau nach 13:00 Uhr. <strong>Keine Voranmeldung erforderlich.</strong></p>
+      <p><strong>Einfach vorbeikommen:</strong> Du bekommst vor Ort einen Tisch und kannst sofort mit dem Verkaufen loslegen. Aufbau ab <strong>08:30 Uhr</strong>, Abbau nach 13:00 Uhr. <strong>Der Verkaufsstand ist kostenlos, keine Voranmeldung erforderlich.</strong></p>
     </div>
     <p class="fm-rule"><strong>Da es sich um einen Kinder- und Jugendflohmarkt handelt, dürfen nur Kinder und Jugendliche ihre Artikel zum Verkauf anbieten.</strong> Erwachsene sind herzlich eingeladen, vorbeizukommen und zu kaufen, jedoch ist es ihnen nicht gestattet, selbst etwas zu verkaufen.</p>
   </section>
@@ -118,7 +119,7 @@ const description = next
       <h2>Häufige Fragen zum Kinderflohmarkt</h2>
       <details open>
         <summary>Was ist der Spielzeugflohmarkt der Jugendfreunde?</summary>
-        <p>Ein Kinder- und Jugendflohmarkt in Graz, bei dem ausschließlich Kinder und Jugendliche gebrauchtes Spielzeug und Kinderkleidung verkaufen. Er wird von der Vereinigung der Jugendfreunde gemeinsam mit der Jungschar Münzgraben organisiert und findet zweimal im Jahr statt – im Frühjahr und im Herbst.</p>
+        <p>Ein Kinder- und Jugendflohmarkt in Graz, bei dem ausschließlich Kinder und Jugendliche gebrauchtes Spielzeug und Kinderkleidung verkaufen. Er wird von der Vereinigung der Jugendfreunde organisiert und findet zweimal im Jahr statt – im Frühjahr und im Herbst.</p>
       </details>
       <details>
         <summary>Wann ist der nächste Kinderflohmarkt in Graz-Münzgraben?</summary>
@@ -137,8 +138,16 @@ const description = next
         <p>Spielzeug und Kinderkleidung, die du nicht mehr brauchst. Der Erlös gehört dir.</p>
       </details>
       <details>
+        <summary>Kostet ein Verkaufsstand etwas?</summary>
+        <p>Nein, der Verkaufsstand ist kostenlos – und der Erlös gehört ganz dir.</p>
+      </details>
+      <details>
         <summary>Muss ich mich anmelden?</summary>
-        <p>Nein, eine Voranmeldung ist nicht erforderlich. Komm einfach rechtzeitig zum Aufbau.</p>
+        <p>Nein, eine Voranmeldung ist nicht erforderlich. Komm einfach rechtzeitig zum Aufbau ab 08:30 Uhr.</p>
+      </details>
+      <details>
+        <summary>Muss ich einen Tisch mitbringen?</summary>
+        <p>Nein. Du bekommst vor Ort einen Tisch und kannst gleich mit dem Verkaufen beginnen. Bring nur deine Sachen mit.</p>
       </details>
       <details>
         <summary>Ich habe noch eine Frage.</summary>
