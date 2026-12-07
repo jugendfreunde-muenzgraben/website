@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { downloadCategories } from '../../content.config';
+import { getDownloads, categorySlugs, groupByYear, fileType } from '../../lib/util';
+export async function getStaticPaths() {
+  const out = [];
+  for (const c of downloadCategories) {
+    const items = await getDownloads(c);
+    if (items.length) out.push({ params: { kategorie: categorySlugs[c] }, props: { c, items } });
+  }
+  return out;
+}
+const { c, items } = Astro.props;
+---
+<Base title={c}>
+  <p class="meta"><a href="/downloads">← Downloads</a></p>
+  <h1>{c}</h1>
+  {groupByYear(items).map(([year, list]) => (
+    <>
+      <h2 class="year">{year}</h2>
+      <ul class="dl-list">
+        {list.map((d) => <li><a href={d.data.file} target="_blank" rel="noopener"><span>{d.data.title}</span><span class="tag">{fileType(d.data.file)} ↓</span></a></li>)}
+      </ul>
+    </>
+  ))}
+</Base>

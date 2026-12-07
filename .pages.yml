@@ -1,0 +1,82 @@
+# Online editor config for Pages CMS (https://app.pagescms.org).
+# Every save is a git commit -> the host rebuilds the site automatically (~1 min).
+media:
+  - name: dateien
+    label: Bilder & Dateien
+    input: public/images
+    output: /images
+
+content:
+  - name: news
+    label: Aktuelles
+    icon: News01
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create: { label: Neuer Beitrag }
+    view:
+      fields: [title, date, author]
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: date, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: author, label: Verfasst von, type: string }
+      - { name: image, label: Vorschaubild, type: image, description: "Wird in der Übersicht angezeigt." }
+      - { name: draft, label: Entwurf (nicht veröffentlichen), type: boolean, default: false }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: downloads
+    label: Downloads
+    icon: Download01
+    type: collection
+    path: src/content/downloads
+    filename: "{primary}.md"
+    create: { label: Neue Datei }
+    view:
+      fields: [title, category, year]
+      sort: [year, title]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true, description: "z. B. Kathreintanz 2026" }
+      - name: category
+        label: Kategorie
+        type: select
+        required: true
+        options: { values: [Einladungen, Vereinsnachrichtenblätter, Vereinsunterlagen, Protokolle] }
+      - { name: year, label: Jahr, type: number, required: true }
+      - { name: sort, label: Nummer (optional, z. B. Ausgabe Nr.), type: number }
+      - { name: file, label: Datei, type: file, required: true, options: { maxsize: 20MB } }
+
+  - name: seiten
+    label: Seiten
+    icon: File01
+    type: collection
+    path: src/content/seiten
+    filename: "{primary}.md"
+    view: { fields: [title, path] }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: path, label: Adresse (URL-Pfad), type: string, required: true, description: "z. B. verein/vorstand – nur ändern, wenn du weißt, was du tust." }
+      - { name: description, label: Kurzbeschreibung (für Suchmaschinen), type: text }
+      - { name: order, label: Reihenfolge im Menü, type: number }
+      - { name: body, label: Inhalt, type: rich-text }
+
+  - name: settings
+    label: Vereinsdaten
+    icon: Settings01
+    type: file
+    path: src/data/site.json
+    operations: { create: false, delete: false }
+    fields:
+      - { name: name, label: Vereinsname, type: string }
+      - { name: subtitle, label: Untertitel, type: string }
+      - { name: zvr, label: ZVR-Zahl, type: string }
+      - { name: address, label: Adresse, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: phone, label: Telefon, type: string }
+      - { name: phoneNote, label: Telefon-Hinweis, type: string }
+      - { name: contacts, label: Ansprechpersonen, type: string }
+      - { name: iban, label: IBAN, type: string }
+      - { name: bic, label: BIC, type: string }
+      - { name: fee, label: Mitgliedsbeitrag, type: string }

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { getNews, fmtDate, getDownloads } from '../lib/util';
+const news = (await getNews()).slice(0, 3);
+const latestBlatt = (await getDownloads('Vereinsnachrichtenblätter'))[0];
+---
+<Base>
+  <section class="hero" slot="hero">
+    <div class="wrap">
+      <h1>Für die Kinder und Jugend in Münzgraben.</h1>
+      <p>Seit 1961 schaffen wir als Verein Rahmenbedingungen für Jungschar und Jugend der Pfarre Graz-Münzgraben – mit Festen, Flohmarkt, Kathreintanz und vielen helfenden Händen.</p>
+      <a class="btn" href="/verein/mitgliedschaft">Mitglied werden</a>
+      <a class="btn ghost" href="/verein">Über den Verein</a>
+    </div>
+  </section>
+
+  <div class="grid" style="margin-top:.5rem">
+    <a class="card" href="/verein/taetigkeit"><h3>Was wir tun</h3><p>Spielzeugflohmarkt, Kathreintanz, Gorettifest und Unterstützung für Lager und Gruppenleiter-Ausbildung.</p></a>
+    <a class="card" href="/verein/mitgliedschaft"><h3>Mitglied werden</h3><p>Nur 10 € im Jahr – ein kleiner Beitrag mit großer Wirkung für Kinder und Jugendliche.</p></a>
+    {latestBlatt && <a class="card" href={latestBlatt.data.file}><h3>Vereinsnachrichtenblatt</h3><p>{latestBlatt.data.title} als PDF lesen.</p></a>}
+  </div>
+
+  <div class="section-head"><h2>Aktuelles</h2><a href="/aktuelles">Alle Beiträge →</a></div>
+  <div class="grid">
+    {news.map((n) => (
+      <a class="card" href={`/aktuelles/${n.id}`}>
+        {n.data.image && <img src={n.data.image} alt="" loading="lazy" />}
+        <span class="meta">{fmtDate(n.data.date)}</span>
+        <h3>{n.data.title}</h3>
+      </a>
+    ))}
+  </div>
+</Base>

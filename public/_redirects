@@ -1,0 +1,5 @@
+# Old Joomla URLs -> new site (Cloudflare Pages / Netlify format)
+/index.php            /            301
+/component/*          /            301
+/2-uncategorised/*    /aktuelles   301
+/administrator/*      /            301

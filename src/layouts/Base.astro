@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+interface Props { title?: string; description?: string; }
+const { title, description = 'Vereinigung der Jugendfreunde – seit 1961 Unterstützung der Kinder- und Jugendarbeit in der Pfarre Graz-Münzgraben.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const nav = [
+  ['/', 'Start'], ['/aktuelles', 'Aktuelles'], ['/verein', 'Verein'],
+  ['/downloads', 'Downloads'], ['/links', 'Links'], ['/kontakt', 'Kontakt'],
+];
+const active = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} – ${site.name}` : `${site.name} · Graz-Münzgraben`}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Aktuelles" href="/rss.xml" />
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/images/logos/jugendfreunde.png" alt="" width="450" height="200" />
+        <span><strong>{site.name}</strong><small>{site.subtitle}</small></span>
+      </a>
+      <nav aria-label="Hauptnavigation"><ul>
+        {nav.map(([href, label]) => <li><a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a></li>)}
+      </ul></nav>
+    </div>
+  </header>
+  <slot name="hero" />
+  <main id="inhalt"><div class="wrap"><slot /></div></main>
+  <footer>
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} {site.name} · ZVR {site.zvr} · {site.address}</span>
+      <span><a href="/kontakt">Kontakt</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
+    </div>
+  </footer>
+</body>
+</html>

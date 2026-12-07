@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Kontakt">
+  <div class="prose">
+    <h1>Kontakt</h1>
+    <p>{site.name} (eingetragener Verein, ZVR: {site.zvr})</p>
+    <dl class="contact">
+      <dt>Ansprechpersonen</dt><dd>{site.contacts}</dd>
+      <dt>Adresse</dt><dd>{site.address}</dd>
+      <dt>E-Mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      <dt>Telefon</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> ({site.phoneNote})</dd>
+    </dl>
+    <h2>Bankverbindung</h2>
+    <dl class="contact">
+      <dt>IBAN</dt><dd>{site.iban}</dd>
+      <dt>BIC</dt><dd>{site.bic}</dd>
+    </dl>
+  </div>
+</Base>

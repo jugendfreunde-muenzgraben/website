@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNews, fmtDate } from '../../lib/util';
+const news = await getNews();
+---
+<Base title="Aktuelles">
+  <h1>Aktuelles</h1>
+  <div class="grid">
+    {news.map((n) => (
+      <a class="card" href={`/aktuelles/${n.id}`}>
+        {n.data.image && <img src={n.data.image} alt="" loading="lazy" />}
+        <span class="meta">{fmtDate(n.data.date)}{n.data.author && ` · ${n.data.author}`}</span>
+        <h3>{n.data.title}</h3>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getNews, fmtDate } from '../../lib/util';
+export async function getStaticPaths() {
+  return (await getNews()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title}>
+  <article class="prose">
+    <p class="meta"><a href="/aktuelles">← Aktuelles</a> · {fmtDate(entry.data.date)}{entry.data.author && ` · ${entry.data.author}`}</p>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</Base>
