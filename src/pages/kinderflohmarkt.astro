@@ -1,0 +1,161 @@
+---
+// Landing page for the Kinder-/Spielzeugflohmarkt, styled after the printed flyer.
+// Dates come from src/data/home.json (editable in the CMS: Startseite → Nächste Termine).
+import Base from '../layouts/Base.astro';
+import home from '../data/home.json';
+import site from '../data/site.json';
+import { getNews, fmtDate } from '../lib/util';
+
+const today = new Date().toISOString().slice(0, 10);
+const markets = home.termine
+  .filter((t) => /flohmarkt/i.test(t.title) && String(t.date) >= today)
+  .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+const next = markets[0];
+const later = markets.slice(1);
+
+const d = (s: string) => new Date(s + 'T12:00:00');
+const bigDate = (s: string) => {
+  const x = d(s);
+  return `${x.toLocaleDateString('de-AT', { weekday: 'long' })}, ${x.getDate()}. ${x.getMonth() + 1}. ${String(x.getFullYear()).slice(2)}`;
+};
+const longDate = (s: string) => d(s).toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+const flyer = { pdf: '/images/einladungen/2026/2026-spielzeugflohmarkt.pdf', img: '/images/einladungen/2026/2026-spielzeugflohmarkt.jpg' };
+const toys = [
+  ['ball', 'Ball'], ['schaukelpferd', 'Schaukelpferd'], ['stapelturm', 'Stapelturm'], ['bausteine', 'ABC-Bausteine'], ['hubschrauber', 'Spielzeug-Hubschrauber'], ['baukasten', 'Baukasten'],
+  ['auto', 'Spielzeugauto'], ['schiff', 'Spielzeugschiff'], ['teddy', 'Teddybär'], ['trommel', 'Trommel'], ['lokomotive', 'Spielzeug-Lokomotive'], ['flugzeug', 'Spielzeug-Flugzeug'],
+];
+const archive = (await getNews()).filter((n) => /flohmarkt/i.test(n.data.title));
+
+// schema.org Event for every upcoming market -> eligible for Google's event results
+const tz = (s: string) => { const m = d(s).getMonth() + 1; return m >= 4 && m <= 10 ? '+02:00' : '+01:00'; };
+const times = (t: { date: string; time?: string }) => {
+  const m = (t.time || '').match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);
+  if (!m) return { startDate: t.date };
+  const p = (h: string, mi: string) => `${t.date}T${h.padStart(2, '0')}:${mi}:00${tz(t.date)}`;
+  return { startDate: p(m[1], m[2]), endDate: p(m[3], m[4]) };
+};
+const events = markets.map((t) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `Kinderflohmarkt Graz-Münzgraben – ${t.title} ${t.date.slice(0, 4)}`,
+  description: 'Spielzeug- und Kinderkleidungsflohmarkt: Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen. Keine Voranmeldung erforderlich.',
+  ...times(t),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  isAccessibleForFree: true,
+  location: { '@type': 'Place', name: 'Albertussaal, Pfarre Graz-Münzgraben', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressRegion: 'Steiermark', addressCountry: 'AT' } },
+  organizer: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
+  image: [new URL('/images/og/og-flohmarkt.png', Astro.site).href],
+}));
+
+const description = next
+  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen – alle dürfen kaufen. Keine Anmeldung nötig.`
+  : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
+---
+<Base fullTitle="Kinderflohmarkt Graz – Spielzeug- & Kinderkleidungsflohmarkt Münzgraben" description={description} image="/images/og/og-flohmarkt.png" jsonld={events}>
+  <section class="fm-hero">
+    <div class="wrap fm-hero-grid">
+      <h1 class="fm-title">
+        <span class="l1">Spielzeug</span>
+        <span class="l2">Floh</span>
+        <span class="l3">markt</span>
+        <span class="sub">Kinderflohmarkt in Graz</span>
+      </h1>
+      <div class="fm-panel">
+        <img src="/images/logos/jugendfreunde.png" alt="Jugendfreunde Münzgraben" width="450" height="200" />
+        <p>Wir sind da, wenn die Jugend uns braucht!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fm-toys" aria-label="Spielzeug &amp; Kinderkleidung">
+    <div class="fm-toy-grid">
+      {toys.map(([f, alt]) => <img src={`/images/flohmarkt/${f}.webp`} alt={alt} width="253" height="253" loading="lazy" />)}
+    </div>
+    <div class="fm-band">Spielzeug &amp; Kinderkleidung</div>
+  </div>
+
+  <section class="wrap fm-when">
+    {next ? (
+      <>
+        <p class="fm-kicker">Nächster Kinderflohmarkt</p>
+        <p class="fm-date">{bigDate(next.date)}</p>
+        {next.time ? <p class="fm-time">{next.time} Uhr</p> : <p class="fm-time">Uhrzeit folgt <small>(zuletzt 09:00 – 13:00 Uhr)</small></p>}
+        <p class="fm-place">Pfarre Münzgraben <span>|</span> Albertussaal</p>
+        <p class="fm-addr">Münzgrabenstraße 61, 8010 Graz</p>
+        <p class="fm-only">Nur für Kinder und Jugendliche!!</p>
+        {later.length > 0 && <p class="fm-later">Danach: {later.map((t) => `${t.title} am ${longDate(t.date)}`).join(' · ')}</p>}
+      </>
+    ) : (
+      <>
+        <p class="fm-kicker">Zweimal im Jahr – im Frühjahr und im Herbst</p>
+        <p class="fm-date">Termin folgt</p>
+        <p class="fm-place">Pfarre Münzgraben <span>|</span> Albertussaal</p>
+        <p class="fm-addr">Münzgrabenstraße 61, 8010 Graz</p>
+      </>
+    )}
+    <div class="btns">
+      <a class="btn" href={flyer.pdf}>Flyer herunterladen (PDF)</a>
+      <a class="btn outline" href="https://www.openstreetmap.org/search?query=M%C3%BCnzgrabenstra%C3%9Fe%2061%2C%208010%20Graz" rel="noopener">Anfahrt / Karte</a>
+    </div>
+  </section>
+
+  <section class="wrap fm-cols">
+    <div>
+      <h2>Info</h2>
+      <p><strong>Hast du Spielzeug oder Kinderkleidung, die du nicht mehr benötigst? Verkaufe sie einfach und der Erlös gehört dir.</strong> Besuche uns und entdecke mit etwas Glück genau das, was du schon immer haben wolltest!</p>
+    </div>
+    <div>
+      <h2>Ablauf | Auf- und Abbau</h2>
+      <p>Deinen Verkaufsstand kannst du vor Beginn aufbauen und nach dem Ende wieder abbauen – beim letzten Flohmarkt ab <strong>08:30 Uhr</strong>, Abbau nach 13:00 Uhr. <strong>Keine Voranmeldung erforderlich.</strong></p>
+    </div>
+    <p class="fm-rule"><strong>Da es sich um einen Kinder- und Jugendflohmarkt handelt, dürfen nur Kinder und Jugendliche ihre Artikel zum Verkauf anbieten.</strong> Erwachsene sind herzlich eingeladen, vorbeizukommen und zu kaufen, jedoch ist es ihnen nicht gestattet, selbst etwas zu verkaufen.</p>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap fm-faq">
+      <h2>Häufige Fragen zum Kinderflohmarkt</h2>
+      <details open>
+        <summary>Was ist der Spielzeugflohmarkt der Jugendfreunde?</summary>
+        <p>Ein Kinder- und Jugendflohmarkt in Graz, bei dem ausschließlich Kinder und Jugendliche gebrauchtes Spielzeug und Kinderkleidung verkaufen. Er wird von der Vereinigung der Jugendfreunde gemeinsam mit der Jungschar Münzgraben organisiert und findet zweimal im Jahr statt – im Frühjahr und im Herbst.</p>
+      </details>
+      <details>
+        <summary>Wann ist der nächste Kinderflohmarkt in Graz-Münzgraben?</summary>
+        <p>{markets.length ? markets.map((t) => longDate(t.date)).join(' und ') + '.' : 'Der nächste Termin wird hier bekanntgegeben.'} Alle Termine findest du auch auf unserer <a href="/">Startseite</a>.</p>
+      </details>
+      <details>
+        <summary>Wo findet der Flohmarkt statt?</summary>
+        <p>Im Albertussaal der Pfarre Münzgraben, Münzgrabenstraße 61, 8010 Graz.</p>
+      </details>
+      <details>
+        <summary>Wer darf verkaufen, wer darf kaufen?</summary>
+        <p>Verkaufen dürfen nur Kinder und Jugendliche. Kaufen dürfen alle – Eltern, Großeltern und alle anderen sind herzlich willkommen.</p>
+      </details>
+      <details>
+        <summary>Was kann ich verkaufen?</summary>
+        <p>Spielzeug und Kinderkleidung, die du nicht mehr brauchst. Der Erlös gehört dir.</p>
+      </details>
+      <details>
+        <summary>Muss ich mich anmelden?</summary>
+        <p>Nein, eine Voranmeldung ist nicht erforderlich. Komm einfach rechtzeitig zum Aufbau.</p>
+      </details>
+      <details>
+        <summary>Ich habe noch eine Frage.</summary>
+        <p>Schreib uns an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  {archive.length > 0 && (
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head"><h2>Rückblick</h2><a href="/downloads/einladungen">Alle Flyer →</a></div>
+        <ul class="fm-archive">
+          {archive.map((n) => <li><a href={`/aktuelles/${n.id}`}>{n.data.title}</a> <span>{fmtDate(n.data.date)}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+</Base>

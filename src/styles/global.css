@@ -228,3 +228,54 @@ p.muted { color: var(--muted); }
 .donate-bank span { color: var(--muted); }
 .sel { user-select: all; }
 .donate .note { color: var(--muted); font-size: .9rem; margin: 0; }
+
+/* ---------- Kinderflohmarkt (styled after the printed flyer) ---------- */
+.btn.outline { background: transparent; color: var(--brand-900); border-color: var(--brand-900); }
+.btn.outline:hover { background: var(--brand-100); }
+.fm-hero { background: #fff; padding: 1.5rem 0 1.25rem; overflow: hidden; }
+.fm-hero-grid { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 760px) { .fm-hero-grid { grid-template-columns: 1.3fr 1fr; } }
+.fm-title { margin: 0; font-family: "Arial Black", "Segoe UI Black", Impact, system-ui, sans-serif; font-weight: 900; text-transform: uppercase; line-height: .86; letter-spacing: -.03em; color: var(--brand-900); }
+.fm-title span { display: block; }
+.fm-title .l1, .fm-title .l3 { font-size: clamp(2.6rem, 13.2vw, 6rem); }
+.fm-title .l2 { font-size: clamp(4.6rem, 25vw, 10rem); color: var(--accent); line-height: .82; }
+.fm-title .sub { font-family: inherit; font-size: clamp(1rem, 4.2vw, 1.4rem); font-weight: 400; letter-spacing: .01em; margin-top: .6rem; line-height: 1.2; font-family: ui-sans-serif, system-ui, sans-serif; }
+.fm-panel { background: var(--brand-900); color: #fff; padding: 1.4rem 1.6rem 1.6rem 2.6rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 5% 90%); }
+.fm-panel img { width: min(260px, 70%); margin-left: auto; }
+.fm-panel p { margin: .9rem 0 0; font-weight: 800; font-size: 1.05rem; transform: rotate(-4deg); transform-origin: left; max-width: 15rem; }
+@media (min-width: 760px) { .fm-panel { padding: 2rem 2rem 3rem 4rem; clip-path: polygon(22% 0, 100% 0, 100% 100%, 12% 86%); } }
+
+.fm-toys { position: relative; max-width: var(--max); margin: 0 auto; padding: 0 1.15rem; }
+.fm-toy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+@media (min-width: 760px) { .fm-toy-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; } }
+.fm-toy-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.fm-band { text-align: center; margin-top: .6rem; background: #fff; color: var(--brand-900); font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(.95rem, 3.8vw, 1.9rem); padding: .2rem .9rem; white-space: nowrap; letter-spacing: -.01em; }
+
+.fm-when { padding-top: 2rem; padding-bottom: 1rem; }
+.fm-kicker { margin: 0 0 .3rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-600); font-size: .9rem; }
+.fm-date, .fm-time { margin: 0; font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif; font-weight: 900; text-transform: uppercase; color: var(--brand-900); font-size: clamp(1.9rem, 8.5vw, 3.6rem); line-height: 1; letter-spacing: -.02em; }
+.fm-time { font-size: clamp(1.3rem, 5.5vw, 2.4rem); margin-top: .35rem; }
+.fm-place { margin: 1rem 0 0; text-transform: uppercase; color: var(--brand-900); font-size: clamp(1.2rem, 5vw, 2rem); line-height: 1.1; }
+.fm-place span { color: var(--accent); }
+.fm-addr { margin: .2rem 0 0; text-transform: uppercase; color: var(--brand-900); font-size: clamp(.9rem, 3.4vw, 1.15rem); }
+.fm-only { margin: 1rem 0 0; color: var(--accent-600); font-weight: 900; text-transform: uppercase; }
+.fm-later { margin: .8rem 0 0; color: var(--muted); }
+.fm-when .btns { margin-top: 1.5rem; }
+
+.fm-cols { display: grid; gap: .5rem 2.5rem; padding-top: 1.5rem; padding-bottom: 3rem; }
+@media (min-width: 760px) { .fm-cols { grid-template-columns: 1fr 1fr; } }
+.fm-cols h2 { color: var(--accent-600); text-transform: uppercase; font-size: 1.25rem; letter-spacing: 0; margin-bottom: .3rem; }
+.fm-cols p strong { color: var(--brand-900); }
+.fm-rule { grid-column: 1 / -1; margin-top: .5rem; }
+
+.fm-faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); margin: 0 0 .6rem; padding: 0 1.1rem; }
+.fm-faq summary { cursor: pointer; font-weight: 700; color: var(--brand-900); padding: .9rem 0; list-style-position: outside; }
+.fm-faq details p { margin: 0 0 1rem; }
+.fm-archive { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.fm-archive span { color: var(--muted); font-size: .9rem; margin-left: .4rem; }
+
+@media (min-width: 700px) { @media (min-width: 760px) {
+  .fm-band { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; }
+  .fm-panel p { margin-left: 12%; }
+}
+.fm-time small { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 400; text-transform: none; font-size: .5em; color: var(--muted); letter-spacing: 0; }

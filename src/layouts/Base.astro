@@ -1,10 +1,19 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-interface Props { title?: string; description?: string; }
-const { title, description = 'Vereinigung der Jugendfreunde – seit 1961 Unterstützung der Kinder- und Jugendarbeit in der Pfarre Graz-Münzgraben.' } = Astro.props;
+interface Props { title?: string; fullTitle?: string; description?: string; image?: string; jsonld?: object | object[]; }
+const {
+  title, fullTitle, image = '/images/og/og-default.png', jsonld,
+  description = 'Vereinigung der Jugendfreunde Graz-Münzgraben – seit 1961 Unterstützung der Kinder- und Jugendarbeit der Pfarre Münzgraben. Kinderflohmarkt, Gorettifest und mehr.',
+} = Astro.props;
+const pageTitle = fullTitle ?? (title ? `${title} – Jugendfreunde Graz-Münzgraben` : 'Vereinigung der Jugendfreunde Graz-Münzgraben');
+const prodPath = Astro.url.pathname.replace(/^\/v2/, '').replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(prodPath, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const org = { '@context': 'https://schema.org', '@type': 'NGO', '@id': new URL('/#verein', Astro.site).href, name: site.name, alternateName: ['Jugendfreunde Münzgraben', 'Vereinigung der Jugendfreunde der Pfarre Graz-Münzgraben'], url: new URL('/', Astro.site).href, logo: new URL('/images/logos/jugendfreunde.png', Astro.site).href, email: site.email, foundingDate: '1961', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressCountry: 'AT' } };
+const ld = [org, ...(jsonld ? [jsonld].flat() : [])];
 const path = Astro.url.pathname.replace(/^\/v2/, '').replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
-const nav = [['/aktuelles', 'Aktuelles'], ['/verein', 'Verein'], ['/downloads', 'Downloads'], ['/links', 'Links'], ['/spenden', 'Spenden'], ['/kontakt', 'Kontakt']];
+const nav = [['/aktuelles', 'Aktuelles'], ['/kinderflohmarkt', 'Flohmarkt'], ['/verein', 'Verein'], ['/downloads', 'Downloads'], ['/spenden', 'Spenden'], ['/kontakt', 'Kontakt']];
 const active = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <!doctype html>
@@ -13,9 +22,19 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#3a0a34" />
-  <title>{title ? `${title} – ${site.name}` : `${site.name} · Graz-Münzgraben`}</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={description} />
   {import.meta.env.PUBLIC_V2 && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:site_name" content="Jugendfreunde Graz-Münzgraben" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Aktuelles" href="/rss.xml" />
 </head>
@@ -52,7 +71,7 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
         </div>
         <div>
           <strong>Kontakt</strong>
-          <ul><li><a href={`mailto:${site.email}`}>E-Mail schreiben</a></li><li><a href="/kontakt">Kontakt & Bankverbindung</a></li><li><a href="/downloads">Downloads</a></li></ul>
+          <ul><li><a href={`mailto:${site.email}`}>E-Mail schreiben</a></li><li><a href="/kontakt">Kontakt & Bankverbindung</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/links">Links</a></li><li><a href="/kinderflohmarkt">Kinderflohmarkt</a></li></ul>
         </div>
       </div>
       <div class="legal">

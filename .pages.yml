@@ -96,7 +96,10 @@ content:
         fields:
           - { name: title, label: Veranstaltung, type: string, required: true }
           - { name: date, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: time, label: Uhrzeit, type: string, description: 'z. B. 09:00 – 13:00' }
+          - { name: place, label: Ort, type: string }
           - { name: text, label: Kurzbeschreibung, type: text }
+          - { name: link, label: Link (optional), type: string, description: 'z. B. /kinderflohmarkt' }
           - name: icon
             label: Symbol
             type: select

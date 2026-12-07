@@ -3,3 +3,9 @@
 /component/*          /            301
 /2-uncategorised/*    /aktuelles   301
 /administrator/*      /            301
+
+# Flohmarkt keywords -> landing page
+/flohmarkt            /kinderflohmarkt   301
+/spielzeugflohmarkt   /kinderflohmarkt   301
+/kinder-flohmarkt     /kinderflohmarkt   301
+/kinderkleidung       /kinderflohmarkt   301

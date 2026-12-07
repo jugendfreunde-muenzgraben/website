@@ -44,9 +44,9 @@ const fmtTermin = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('d
       {termine.length ? (
         <div class="tiles">
           {termine.map((e) => (
-            <a class="tile" href="/verein/taetigkeit">
+            <a class="tile" href={e.link || "/verein/taetigkeit"}>
               <span class="ico"><Icon name={(e.icon || 'calendar') as any} /></span>
-              <span class="when">{fmtTermin(String(e.date))}</span>
+              <span class="when">{fmtTermin(String(e.date))}{e.time && ` · ${e.time}`}</span>
               <h3>{e.title}</h3>
               {e.text && <p>{e.text}</p>}
             </a>

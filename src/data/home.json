@@ -3,20 +3,29 @@
     {
       "title": "Frühjahrsflohmarkt",
       "date": "2027-05-01",
+      "time": "",
+      "place": "Albertussaal der Pfarre Münzgraben",
+      "text": "Spielzeug & Kinderkleidung – verkaufen dürfen nur Kinder und Jugendliche, kaufen dürfen alle.",
       "icon": "toy",
-      "text": "Kinder und Jugendliche verkaufen, was sie nicht mehr brauchen – kaufen dürfen alle."
+      "link": "/kinderflohmarkt"
     },
     {
       "title": "Gorettifest",
       "date": "2027-06-27",
+      "time": "",
+      "place": "",
+      "text": "Das frühere Hüttenfest: Messe, gutes Essen und Gemeinschaft.",
       "icon": "tree",
-      "text": "Das frühere Hüttenfest: Messe, gutes Essen und Gemeinschaft."
+      "link": ""
     },
     {
       "title": "Herbstflohmarkt",
       "date": "2027-11-20",
+      "time": "",
+      "place": "Albertussaal der Pfarre Münzgraben",
+      "text": "Spielzeug & Kinderkleidung – verkaufen dürfen nur Kinder und Jugendliche, kaufen dürfen alle.",
       "icon": "toy",
-      "text": "Unser traditioneller Kinder- und Jugendflohmarkt im Albertussaal."
+      "link": "/kinderflohmarkt"
     }
   ],
   "unterstuetzungen": [
