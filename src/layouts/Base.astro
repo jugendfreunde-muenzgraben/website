@@ -17,10 +17,12 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title ? `${title} – ${site.name}` : `${site.name} · Graz-Münzgraben`}</title>
   <meta name="description" content={description} />
+  {import.meta.env.PUBLIC_V2 && <meta name="robots" content="noindex, nofollow" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Aktuelles" href="/rss.xml" />
 </head>
 <body>
+  {import.meta.env.PUBLIC_V2 && <div class="testbanner">Testversion der neuen Website – die aktuelle Seite bleibt unverändert unter <a href="http://www.jugendfreunde-münzgraben.at/">jugendfreunde-münzgraben.at</a>.</div>}
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="site-header">
     <div class="wrap">

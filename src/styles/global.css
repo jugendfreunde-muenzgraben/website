@@ -75,3 +75,4 @@ footer a { color: #fff; } footer .wrap { display: flex; justify-content: space-b
   .hero { padding: 3rem 0 2.5rem; }
   .dl-list a { flex-direction: column; gap: .1rem; }
 }
+.testbanner { background: #f6d860; color: #3a3000; text-align: center; padding: .45rem 1rem; font-size: .9rem; } .testbanner a { color: inherit; }
