@@ -10,7 +10,7 @@ Am **Samstag, 21. November 2026**, fand von **09:00 bis 13:00 Uhr** unser Kinder
 
 ![Kinderflohmarkt im Albertussaal – Blick über die Verkaufstische](/images/beitragsbilder/2026/2026-flohmarkt-01.jpg)
 
-![Kinder verkaufen Spielzeug und Kinderkleidung im Albertussaal](/images/beitragsbilder/2026/2026-flohmarkt-02.jpg)
+![Verkaufstische mit Kinderkleidung im Albertussaal](/images/beitragsbilder/2026/2026-flohmarkt-02.jpg)
 
 Der nächste Flohmarkt findet im Frühjahr am Kirchenvorplatz statt (bei Schlechtwetter im Albertussaal). Alle Infos und Termine: [Kinderflohmarkt](/kinderflohmarkt).
 

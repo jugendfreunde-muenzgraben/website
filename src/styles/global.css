@@ -274,3 +274,5 @@ p.muted { color: var(--muted); }
 .fm-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 @media (min-width: 760px) { .fm-photo-grid { gap: 1rem; max-width: 52rem; } }
 .fm-photo-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--r-sm); }
+.fm-fine { margin: .6rem 0 0; font-size: .75rem; color: var(--muted); }
+.fm-fine a { color: inherit; }
