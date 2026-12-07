@@ -2,6 +2,7 @@
 // Landing page for the Kinder-/Spielzeugflohmarkt, styled after the printed flyer.
 // Dates come from src/data/home.json (editable in the CMS: Startseite → Nächste Termine).
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import home from '../data/home.json';
 import site from '../data/site.json';
 import { getNews, fmtDate } from '../lib/util';
@@ -54,20 +55,7 @@ const description = next
   : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung im Albertussaal Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
 ---
 <Base fullTitle="Kinderflohmarkt Graz – Spielzeug- & Kinderkleidungsflohmarkt Münzgraben" description={description} image="/images/og/og-flohmarkt.png" jsonld={events}>
-  <section class="fm-hero">
-    <div class="wrap fm-hero-grid">
-      <h1 class="fm-title">
-        <span class="l1">Spielzeug</span>
-        <span class="l2">Floh</span>
-        <span class="l3">markt</span>
-        <span class="sub">Kinderflohmarkt in Graz</span>
-      </h1>
-      <div class="fm-panel">
-        <img src="/images/logos/jugendfreunde.png" alt="Jugendfreunde Münzgraben" width="450" height="200" />
-        <p>Wir sind da, wenn die Jugend uns braucht!</p>
-      </div>
-    </div>
-  </section>
+  <PageHead eyebrow="Spielzeugflohmarkt" title="Kinderflohmarkt in Graz" lede="Spielzeug & Kinderkleidung – zweimal im Jahr im Albertussaal der Pfarre Münzgraben. Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen." />
 
   <div class="fm-toys" aria-label="Spielzeug &amp; Kinderkleidung">
     <div class="fm-toy-grid">

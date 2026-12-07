@@ -1,6 +1,15 @@
 {
   "termine": [
     {
+      "title": "Mitgliederversammlung",
+      "date": "2027-01-28",
+      "time": "19:00",
+      "place": "Pfarre Münzgraben",
+      "text": "Für alle Mitglieder – mit Wahl des Vorstandes. Im Anschluss kleines Buffet.",
+      "icon": "users",
+      "link": "/aktuelles/2026-12-07-weihnachtsgruesse"
+    },
+    {
       "title": "Frühjahrsflohmarkt",
       "date": "2027-05-01",
       "time": "09:00 – 13:00",
