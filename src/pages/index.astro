@@ -11,7 +11,7 @@ const today = new Date().toISOString().slice(0, 10);
 const termine = home.termine.filter((t) => String(t.date) >= today).sort((a, b) => String(a.date).localeCompare(String(b.date)));
 const fmtTermin = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base>
+<Base fullTitle="Jugendfreunde Graz-Münzgraben – Verein & kostenloser Kinderflohmarkt">
   <section class="hero">
     <div class="wrap">
       <div>

@@ -45,16 +45,28 @@ const events = markets.map((t) => ({
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: new URL('/kinderflohmarkt', Astro.site).href, validFrom: '2026-12-01', description: 'Eintritt frei, Verkaufsstand inkl. Tisch kostenlos, ohne Anmeldung' },
   location: { '@type': 'Place', name: /kirchenvorplatz/i.test(t.place || '') ? 'Kirchenvorplatz der Pfarre Graz-Münzgraben' : 'Albertussaal, Pfarre Graz-Münzgraben', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressRegion: 'Steiermark', addressCountry: 'AT' } },
   organizer: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
   image: [new URL('/images/og/og-flohmarkt.png', Astro.site).href],
 }));
 
+// FAQ as structured data (Google and AI assistants read this); keep in sync with the FAQ section below
+const faq = [
+  ['Was ist der Kinderflohmarkt in Graz-Münzgraben?', 'Ein kostenloser Kinder- und Jugendflohmarkt in Graz, bei dem nur Kinder und Jugendliche gebrauchtes Spielzeug und Kinderkleidung verkaufen. Kaufen dürfen alle. Organisiert von der Vereinigung der Jugendfreunde Graz-Münzgraben, zweimal im Jahr (Frühjahr und Herbst), jeweils 9–13 Uhr.'],
+  ['Wann ist der nächste Kinderflohmarkt in Graz?', markets.length ? markets.map((t) => longDate(t.date) + ', 9–13 Uhr').join(' und ') + '.' : 'Der nächste Termin wird auf jugendfreunde-münzgraben.at bekanntgegeben.'],
+  ['Wo findet der Kinderflohmarkt statt?', 'Pfarre Graz-Münzgraben, Münzgrabenstraße 61, 8010 Graz. Im Frühjahr am Kirchenvorplatz (bei Schlechtwetter im Albertussaal), im Herbst im Albertussaal.'],
+  ['Kostet der Verkaufsstand oder der Eintritt etwas?', 'Nein. Eintritt und Verkaufsstand sind kostenlos, der Tisch wird gestellt und der Erlös gehört den Kindern.'],
+  ['Muss ich mich anmelden?', 'Nein, eine Anmeldung ist nicht nötig. Einfach ab 08:30 Uhr zum Aufbau kommen, man bekommt einen Tisch und kann verkaufen.'],
+  ['Wer darf verkaufen?', 'Nur Kinder und Jugendliche dürfen verkaufen. Kaufen dürfen alle.'],
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+
 const description = next
-  ? `Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung in der Pfarre Münzgraben. Nächster Termin: ${longDate(next.date)}. Nur Kinder verkaufen, alle dürfen kaufen. Tisch gratis, keine Anmeldung.`
-  : 'Kinderflohmarkt in Graz: Spielzeug & Kinderkleidung in der Pfarre Münzgraben – zweimal im Jahr, im Frühjahr und im Herbst. Nur Kinder verkaufen – alle dürfen kaufen.';
+  ? `Kostenloser Kinderflohmarkt in Graz: Tisch gratis, ohne Anmeldung – einfach kommen und verkaufen! Spielzeug & Kinderkleidung, Pfarre Münzgraben. Nächster Termin: ${longDate(next.date)}, 9–13 Uhr.`
+  : 'Kostenloser Kinderflohmarkt in Graz: Tisch gratis, ohne Anmeldung – einfach kommen und verkaufen! Spielzeug & Kinderkleidung in der Pfarre Münzgraben, im Frühjahr und im Herbst.';
 ---
-<Base fullTitle="Kinderflohmarkt Graz – Spielzeug- & Kinderkleidungsflohmarkt Münzgraben" description={description} image="/images/og/og-flohmarkt.png" jsonld={events}>
+<Base fullTitle="Kinderflohmarkt Graz – kostenlos verkaufen | Spielzeug & Kinderkleidung" description={description} image="/images/og/og-flohmarkt.png" jsonld={[...events, faqLd]}>
   <PageHead eyebrow="Spielzeugflohmarkt" title="Kinderflohmarkt in Graz" lede="Spielzeug & Kinderkleidung – zweimal im Jahr in der Pfarre Münzgraben: im Frühjahr am Kirchenvorplatz, im Herbst im Albertussaal. Nur Kinder und Jugendliche verkaufen, alle dürfen kaufen." />
 
   <div class="fm-toys" aria-label="Spielzeug &amp; Kinderkleidung">
@@ -137,7 +149,7 @@ const description = next
       </details>
       <details>
         <summary>Kostet ein Verkaufsstand etwas?</summary>
-        <p>Nein, der Verkaufsstand ist kostenlos – und der Erlös gehört ganz dir.</p>
+        <p>Nein. Eintritt und Verkaufsstand sind <strong>kostenlos</strong>, der Tisch wird gestellt – und der Erlös gehört ganz dir.</p>
       </details>
       <details>
         <summary>Muss ich mich anmelden?</summary>

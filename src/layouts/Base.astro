@@ -4,14 +4,15 @@ import site from '../data/site.json';
 interface Props { title?: string; fullTitle?: string; description?: string; image?: string; jsonld?: object | object[]; }
 const {
   title, fullTitle, image = '/images/og/og-default.png', jsonld,
-  description = 'Vereinigung der Jugendfreunde Graz-Münzgraben – seit 1961 Unterstützung der Kinder- und Jugendarbeit der Pfarre Münzgraben. Kinderflohmarkt, Gorettifest und mehr.',
+  description = 'Vereinigung der Jugendfreunde Graz-Münzgraben – seit 1961 Unterstützung der Kinder- und Jugendarbeit der Pfarre Münzgraben. Kostenloser Kinderflohmarkt (Tisch gratis, ohne Anmeldung), Gorettifest und mehr.',
 } = Astro.props;
 const pageTitle = fullTitle ?? (title ? `${title} – Jugendfreunde Graz-Münzgraben` : 'Vereinigung der Jugendfreunde Graz-Münzgraben');
 const prodPath = Astro.url.pathname.replace(/^\/v2/, '').replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(prodPath, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const org = { '@context': 'https://schema.org', '@type': 'NGO', '@id': new URL('/#verein', Astro.site).href, name: site.name, alternateName: ['Jugendfreunde Münzgraben', 'Vereinigung der Jugendfreunde der Pfarre Graz-Münzgraben'], url: new URL('/', Astro.site).href, logo: new URL('/images/logos/jugendfreunde.png', Astro.site).href, email: site.email, foundingDate: '1961', address: { '@type': 'PostalAddress', streetAddress: 'Münzgrabenstraße 61', postalCode: '8010', addressLocality: 'Graz', addressCountry: 'AT' } };
-const ld = [org, ...(jsonld ? [jsonld].flat() : [])];
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, name: 'Jugendfreunde Graz-Münzgraben', alternateName: ['Jugendfreunde Münzgraben', 'jugendfreunde-münzgraben.at'], url: new URL('/', Astro.site).href, inLanguage: 'de-AT', publisher: { '@id': new URL('/#verein', Astro.site).href } };
+const ld = [org, ...(prodPath === '/' ? [webSite] : []), ...(jsonld ? [jsonld].flat() : [])];
 const path = Astro.url.pathname.replace(/^\/v2/, '').replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const nav = [['/aktuelles', 'Aktuelles'], ['/kinderflohmarkt', 'Flohmarkt'], ['/verein', 'Verein'], ['/downloads', 'Downloads'], ['/spenden', 'Spenden'], ['/kontakt', 'Kontakt']];
 const active = (href: string) => path === href || path.startsWith(href + '/');
@@ -35,7 +36,10 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Aktuelles" href="/rss.xml" />
 </head>
 <body>
